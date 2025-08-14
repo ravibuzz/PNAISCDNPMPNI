@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo - Saúde da Criança (APS V)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .justification {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .justification.show {
+            max-height: 1000px; /* Valor alto para acomodar o conteúdo */
+            padding: 1.5rem;
+        }
+        .correct {
+            background-color: #d1fae5 !important; /* green-100 */
+            border-color: #10b981 !important; /* green-500 */
+            color: #065f46; /* green-800 */
+        }
+        .incorrect {
+            background-color: #fee2e2 !important; /* red-100 */
+            border-color: #ef4444 !important; /* red-500 */
+            color: #991b1b; /* red-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-blue-700">Quiz Interativo: Saúde da Criança (APS V)</h1>
+            <p class="text-gray-600 mt-2 text-lg">Teste seus conhecimentos em nível superior de Medicina.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-12">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </main>
+        
+        <footer class="text-center mt-12">
+            <button id="reset-btn" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-colors">
+                Reiniciar Quiz
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            // TEMA 1: PNAISC
+            {
+                topic: "Política Nacional de Atenção Integral à Saúde da Criança (PNAISC)",
+                question: "Uma criança de 4 anos, com diagnóstico de Transtorno do Espectro Autista (TEA), apresenta dificuldades de socialização na escola e seletividade alimentar severa. Os pais buscam a Unidade Básica de Saúde (UBS) para orientação. Considerando os eixos estratégicos da PNAISC e sua articulação com as Redes de Atenção à Saúde, qual seria a conduta mais adequada e integral a ser coordenada pela Atenção Primária?",
+                options: [
+                    "Encaminhar a criança exclusivamente para a Rede de Cuidado à Pessoa com Deficiência para acompanhamento especializado, pois o caso excede a capacidade da Atenção Primária.",
+                    "Focar no eixo III ('Promoção e acompanhamento do crescimento e do desenvolvimento integral'), acionando a Rede Psicossocial para avaliação da seletividade alimentar e a Rede de Cuidado à Pessoa com Deficiência para suporte terapêutico, mantendo o acompanhamento longitudinal na UBS.",
+                    "Priorizar o eixo II ('Aleitamento materno e alimentação complementar saudável'), oferecendo orientações nutricionais e encaminhando para o Banco de Leite Humano, e acionar o Programa Saúde na Escola (PSE) para resolver as questões de socialização.",
+                    "Manter o acompanhamento apenas na UBS, focando no eixo VI ('Atenção à saúde de crianças com deficiência ou em situações específicas e de vulnerabilidade'), sem necessidade de acionar outras redes no momento, para evitar a sobrecarga de serviços."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** A PNAISC preconiza que a Atenção Primária é a coordenadora do cuidado. O encaminhamento exclusivo romperia o vínculo e o acompanhamento longitudinal, fragmentando a atenção à saúde da criança.",
+                    "**Correta.** Esta alternativa demonstra a integralidade do cuidado. A APS coordena as ações, acionando diferentes pontos da rede (Psicossocial e Pessoa com Deficiência) para atender às múltiplas necessidades da criança (desenvolvimento, comportamento alimentar, terapia), sem perder seu papel central no acompanhamento contínuo.",
+                    "**Incorreta.** O eixo II é inadequado para uma criança de 4 anos, e o Banco de Leite Humano não é pertinente. Além disso, a abordagem é simplista e não considera a complexidade do TEA, que exige uma articulação de rede mais robusta do que apenas o PSE.",
+                    "**Incorreta.** A função da Atenção Primária não é resolver tudo sozinha, mas sim ser a ordenadora da rede. A ausência de acionamento de outras redes especializadas caracteriza uma falha na integralidade do cuidado, deixando de oferecer o suporte necessário à criança e à família."
+                ]
+            },
+            {
+                topic: "Política Nacional de Atenção Integral à Saúde da Criança (PNAISC)",
+                question: "Durante uma consulta de puericultura, a mãe de um lactente de 8 meses, que vive em uma comunidade com altos índices de violência doméstica, relata sentir-se muito estressada e demonstra pouca interação afetiva com o bebê. O exame físico da criança não revela alterações, e seu desenvolvimento parece adequado para a idade. Qual eixo da PNAISC deve receber atenção prioritária do profissional de saúde neste momento, visando a uma abordagem preventiva e integral?",
+                options: [
+                    "Eixo IV: Atenção integral a crianças com agravos prevalentes na infância e com doenças crônicas.",
+                    "Eixo I: Atenção humanizada e qualificada à gestação, ao parto, ao nascimento e ao recém-nascido.",
+                    "Eixo VII: Vigilância e prevenção do óbito infantil, fetal e materno.",
+                    "Eixo V: Atenção integral a crianças em situação de violências, prevenção de acidentes e promoção da cultura de paz."
+                ],
+                correctAnswer: 3,
+                justifications: [
+                    "**Incorreta.** Este eixo se aplica quando a criança já apresenta uma doença ou agravo. A abordagem aqui deve ser preventiva, focada nos fatores de risco ambientais e sociais, e não reativa a uma patologia instalada.",
+                    "**Incorreta.** Embora o cuidado com o vínculo mãe-bebê seja parte deste eixo, ele é mais focado no período perinatal. A situação atual, com um lactente de 8 meses em um contexto de violência, é mais bem enquadrada em outro eixo.",
+                    "**Incorreta.** Este eixo foca na vigilância epidemiológica e investigação de óbitos para aprimorar políticas. Não se aplica diretamente à conduta clínica e preventiva deste caso específico.",
+                    "**Correta.** O contexto de violência doméstica coloca a criança em uma 'situação de violência', mesmo que não seja a vítima direta. Este eixo abrange a proteção contra todas as formas de violência (física, psicológica, negligência) e a promoção de um ambiente seguro e pacífico, o que é crucial para o desenvolvimento saudável do vínculo mãe-bebê e da criança."
+                ]
+            },
+             {
+                topic: "Política Nacional de Atenção Integral à Saúde da Criança (PNAISC)",
+                question: "A PNAISC foi estruturada para garantir a atenção integral à saúde da criança, articulando diferentes pontos da rede de atenção. Um recém-nascido prematuro, que recebeu alta da UTI Neonatal, necessita de acompanhamento contínuo para monitorar seu desenvolvimento e possíveis complicações. A articulação entre quais redes de atenção é fundamental para a implementação dos eixos da PNAISC neste caso?",
+                options: [
+                    "Principalmente a Rede de Atenção às Urgências, para casos de intercorrências, e a Rede Psicossocial, para apoio familiar.",
+                    "A Rede Cegonha, no cuidado pós-alta hospitalar do recém-nascido, e a Rede de Cuidado à Pessoa com Deficiência, para vigilância e intervenção precoce em possíveis atrasos no desenvolvimento.",
+                    "Exclusivamente a Rede de Atenção às Doenças e Condições Crônicas, visto que a prematuridade é uma condição que exige acompanhamento a longo prazo.",
+                    "A Atenção Primária à Saúde (ESF) de forma isolada, pois é a porta de entrada e ordenadora do cuidado, sendo responsável por todos os encaminhamentos necessários."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** Embora essas redes possam ser acionadas, elas não são as principais para o acompanhamento de rotina e vigilância do desenvolvimento do prematuro. A Rede de Urgências atua em eventos agudos, e não no acompanhamento contínuo.",
+                    "**Correta.** A Rede Cegonha é responsável pelo cuidado continuado da puérpera e do recém-nascido, especialmente os de risco. A prematuridade é um fator de risco importante para atrasos no DNPM, tornando a articulação com a Rede de Cuidado à Pessoa com Deficiência essencial para a vigilância e estimulação precoce.",
+                    "**Incorreta.** A abordagem não pode ser exclusiva. A prematuridade é uma condição crônica, mas o cuidado envolve múltiplos aspectos (desenvolvimento, puericultura, imunização) que demandam a articulação de várias redes, coordenadas pela Atenção Primária.",
+                    "**Incorreta.** Embora a APS seja a coordenadora, ela não atua de forma isolada. Sua função é justamente articular o cuidado com os outros pontos da rede de atenção para garantir a integralidade."
+                ]
+            },
+            {
+                topic: "Política Nacional de Atenção Integral à Saúde da Criança (PNAISC)",
+                question: "O objetivo da PNAISC é 'promover e proteger a saúde da criança e o aleitamento materno, mediante atenção e cuidados integrais e integrados, da gestação aos nove anos de vida'. Qual das seguintes ações reflete de forma mais completa a aplicação dos princípios da universalidade, equidade e integralidade desta política?",
+                options: [
+                    "Realizar uma campanha de vacinação contra a poliomielite em uma escola particular de alto padrão, garantindo a cobertura de 100% dos alunos.",
+                    "Oferecer acompanhamento do DNPM utilizando a Caderneta da Criança para todas as crianças da área de abrangência de uma UBS, com busca ativa para aquelas que faltam às consultas, especialmente as de famílias em situação de vulnerabilidade social.",
+                    "Criar um ambulatório especializado em doenças raras para crianças, com acesso restrito a pacientes encaminhados por médicos especialistas da rede privada.",
+                    "Priorizar o atendimento de crianças com doenças crônicas, focando todos os recursos da UBS neste grupo, uma vez que demandam mais cuidados."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** Esta ação, embora positiva, falha no princípio da equidade, pois foca em uma população que já possui bom acesso à saúde, negligenciando as mais vulneráveis.",
+                    "**Correta.** Esta alternativa contempla os três princípios: **Universalidade** (para todas as crianças da área), **Integralidade** (acompanhamento amplo do desenvolvimento) e **Equidade** (busca ativa e atenção especial às populações mais vulneráveis).",
+                    "**Incorreta.** Esta ação fere o princípio da universalidade e da equidade, pois restringe o acesso a um serviço de saúde, contrariando as diretrizes do SUS e da PNAISC.",
+                    "**Incorreta.** Esta ação fere os princípios da universalidade e da integralidade. Ao focar todos os recursos em um grupo, deixa de atender as necessidades de promoção e prevenção das outras crianças, fragmentando o cuidado."
+                ]
+            },
+            {
+                topic: "Política Nacional de Atenção Integral à Saúde da Criança (PNAISC)",
+                question: "Um estudante de medicina, durante uma visita a uma creche como parte do módulo de saúde da criança, observa que um menino de 3 anos raramente interage verbalmente com outras crianças e educadores, preferindo brincar isolado. A educadora relata que ele também tem uma alimentação muito restrita. De acordo com o material, por que esta vivência é fundamental para a formação médica?",
+                options: [
+                    "Porque permite ao estudante treinar a prescrição de medicamentos para transtornos comportamentais em um ambiente não hospitalar.",
+                    "Porque capacita o estudante a realizar o diagnóstico definitivo de transtornos do neurodesenvolvimento, como o autismo, com base na observação.",
+                    "Porque possibilita a compreensão dos determinantes sociais da saúde e a identificação precoce de sinais de atraso no desenvolvimento em um contexto real, integrando saúde e educação.",
+                    "Porque a principal habilidade a ser desenvolvida é a de aplicar testes de triagem complexos, como o Teste de Gesell, em um ambiente coletivo."
+                ],
+                correctAnswer: 2,
+                justifications: [
+                    "**Incorreta.** A prescrição de medicamentos é um ato médico complexo que não deve ser treinado nesse contexto. O objetivo da visita é a observação e a compreensão do ambiente da criança.",
+                    "**Incorreta.** O estudante não tem a capacidade (e não é o objetivo) de realizar diagnósticos definitivos. A visita serve para identificar sinais de alerta que necessitarão de uma investigação aprofundada posteriormente.",
+                    "**Correta.** Conforme o resumo, a visita a esses ambientes é crucial para entender a criança em seu contexto de vida, observar os determinantes sociais e identificar precocemente sinais de alerta para atrasos no desenvolvimento, promovendo a integração entre os setores da saúde e da educação.",
+                    "**Incorreta.** Testes complexos como o de Gesell exigem treinamento específico e ambiente controlado, não sendo o foco de uma visita de observação. A habilidade principal é a escuta qualificada e a observação do desenvolvimento em um ambiente natural."
+                ]
+            },
+            // TEMA 2: DNPM
+            {
+                topic: "Desenvolvimento Neuropsicomotor (DNPM)",
+                question: "Um lactente de 8 meses é levado à consulta de puericultura. Durante o exame neurológico, o médico observa que o reflexo tônico-cervical assimétrico ainda está presente e é facilmente eliciado. Além disso, a criança não se senta sem apoio e tem dificuldade em rolar. Qual a interpretação clínica mais adequada para estes achados?",
+                options: [
+                    "Os achados são normais, pois cada criança tem seu próprio ritmo de desenvolvimento e o reflexo tônico-cervical pode persistir até os 9 meses.",
+                    "A persistência do reflexo tônico-cervical assimétrico além dos 6 meses, associada ao atraso em marcos motores como sentar-se, é um sinal de alerta para disfunção neurológica.",
+                    "O atraso motor é o achado principal, mas a persistência do reflexo é secundária e não tem relevância clínica, devendo-se apenas orientar a estimulação.",
+                    "A presença do reflexo indica um bom funcionamento do tronco cerebral, e o atraso motor provavelmente se deve a fatores ambientais, como falta de estímulo, sem indicar uma patologia neurológica."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** O reflexo tônico-cervical assimétrico deve desaparecer por volta dos 4 a 6 meses. Sua persistência aos 8 meses é patológica. A ideia de que 'cada criança tem seu ritmo' não pode ser usada para ignorar sinais de alerta claros.",
+                    "**Correta.** A persistência de reflexos primitivos é um importante sinal de alerta para disfunção do sistema nervoso central. Quando associada a atrasos em marcos motores fundamentais (sentar-se sem apoio é esperado aos 6 meses), a suspeita de uma condição neurológica, como paralisia cerebral, deve ser fortemente considerada e investigada.",
+                    "**Incorreta.** A persistência do reflexo não é secundária; pelo contrário, ela pode ser a causa da dificuldade motora, impedindo a aquisição de habilidades como rolar e sentar. A persistência do reflexo tem grande relevância clínica.",
+                    "**Incorreta.** Embora o reflexo envolva o tronco cerebral, sua persistência indica uma falha na inibição cortical que deveria ocorrer com a maturação do SNC. Minimizar os achados como puramente ambientais seria um erro de avaliação."
+                ]
+            },
+            {
+                topic: "Desenvolvimento Neuropsicomotor (DNPM)",
+                question: "Uma criança nascida prematura com 32 semanas de idade gestacional está hoje com 6 meses de idade cronológica. Para avaliar seus marcos de desenvolvimento usando a escala de Denver II, qual idade deve ser considerada e qual marco motor principal seria esperado?",
+                options: [
+                    "Idade cronológica de 6 meses; esperado que se mantenha sentado sem apoio.",
+                    "Idade corrigida de 4 meses; esperado que agarre objetos.",
+                    "Idade corrigida de 6 meses; esperado que engatinhe.",
+                    "Idade cronológica de 4 meses; esperado que sustente a cabeça."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** Utilizar a idade cronológica para um prematuro levaria a uma avaliação incorreta, classificando-o falsamente com atraso. Aos 6 meses cronológicos, ele não teria o desenvolvimento motor esperado para essa idade.",
+                    "**Correta.** Para prematuros, deve-se usar a idade corrigida até os 2 anos. Cálculo: 40 semanas (termo) - 32 semanas (IG) = 8 semanas de prematuridade (2 meses). Idade Corrigida = 6 meses (cronológica) - 2 meses = 4 meses. O marco esperado aos 4 meses é agarrar objetos.",
+                    "**Incorreta.** A idade corrigida foi calculada incorretamente, e o marco de engatinhar é esperado mais tarde, por volta dos 9-10 meses.",
+                    "**Incorreta.** A idade cronológica não deve ser usada, e o marco de sustentar a cabeça é esperado aos 3 meses."
+                ]
+            },
+            {
+                topic: "Desenvolvimento Neuropsicomotor (DNPM)",
+                question: "Na anamnese de uma criança de 1 ano e 6 meses, a mãe relata que a gestação não foi acompanhada (pré-natal ausente) e que o parto foi domiciliar, sem assistência qualificada. A criança apresenta perímetro cefálico abaixo de 2 desvios-padrão e ausência de marcha independente, comunicando-se apenas por choro. De acordo com o fluxograma de orientação para tomada de decisão apresentado, qual é a conduta correta?",
+                options: [
+                    "Classificar como 'DNPM adequado com fatores de risco', informar o cuidador sobre sinais de alerta e orientar para continuar a estimulação.",
+                    "Classificar como 'Alerta para DNPM', pois há ausência de 1 marco para a faixa etária, orientar a estimulação e agendar retorno em 30 dias.",
+                    "Classificar como 'Provável atraso', referenciando para avaliação neuropsicomotora especializada, devido ao perímetro cefálico < -2 DP e à ausência de 2 ou mais marcos para a idade.",
+                    "Classificar como 'DNPM adequado', elogiar o cuidador e agendar retorno para acompanhamento de rotina, pois a variabilidade do desenvolvimento justifica os achados."
+                ],
+                correctAnswer: 2,
+                justifications: [
+                    "**Incorreta.** Esta classificação é para crianças com desenvolvimento normal, mas com fatores de risco. Neste caso, a criança já apresenta sinais claros de atraso, não sendo apenas um risco.",
+                    "**Incorreta.** A criança apresenta ausência de múltiplos marcos (marcha, fala) e um sinal de alerta maior (microcefalia), o que a enquadra em uma categoria de maior risco do que apenas 'Alerta'.",
+                    "**Correta.** O fluxograma é claro: a presença de perímetro cefálico < -2 DP OU a ausência de 2 ou mais marcos para a idade (aqui temos ambos: marcha e fala) classifica a criança como 'Provável atraso', indicando a necessidade de encaminhamento para avaliação especializada.",
+                    "**Incorreta.** Ignorar múltiplos sinais de alerta e fatores de risco graves seria uma conduta negligente. A variabilidade normal do desenvolvimento tem limites, e este caso os ultrapassa claramente."
+                ]
+            },
+            {
+                topic: "Desenvolvimento Neuropsicomotor (DNPM)",
+                question: "Durante o exame de um recém-nascido, o examinador realiza um estímulo tátil na região dorsolateral do tronco, observando um encurvamento do tronco ipsilateral ao estímulo. Qual reflexo primitivo foi testado e qual o seu significado clínico?",
+                options: [
+                    "Reflexo de Moro, que desaparece por volta dos 4 a 6 meses, e sua ausência indica disfunção neurológica grave.",
+                    "Reflexo de Colocação (Placing), que desaparece entre 4 e 5 meses e é o único com integração cortical.",
+                    "Reflexo de Galant, que desaparece por volta dos 4 a 6 meses, e sua presença demonstra a integridade da medula espinhal nesse nível.",
+                    "Reflexo Tônico-Cervical Assimétrico, que desaparece entre 4 a 6 meses, e sua persistência pode indicar paralisia cerebral."
+                ],
+                correctAnswer: 2,
+                justifications: [
+                    "**Incorreta.** O Reflexo de Moro é desencadeado por uma queda súbita da cabeça, resultando em abdução e extensão dos membros superiores.",
+                    "**Incorreta.** O Reflexo de Colocação é testado estimulando o dorso do pé da criança, que o eleva como se subisse um degrau.",
+                    "**Correta.** A manobra descrita corresponde exatamente ao teste do Reflexo de Galant (ou encurvamento do tronco). Sua presença em um recém-nascido é normal e indica a integridade do arco reflexo medular nos níveis torácicos.",
+                    "**Incorreta.** O Reflexo Tônico-Cervical Assimétrico é eliciado pela rotação da cabeça, resultando na postura de 'esgrimista'."
+                ]
+            },
+            {
+                topic: "Desenvolvimento Neuropsicomotor (DNPM)",
+                question: "O desenvolvimento do Sistema Nervoso Central (SNC) ocorre em etapas sequenciais com períodos críticos. Uma criança de 3 anos é diagnosticada com Transtorno do Espectro Autista. A qual etapa do desenvolvimento do SNC a etiologia desta condição está mais provavelmente associada, de acordo com a tabela apresentada?",
+                options: [
+                    "Neurulação (18 dias até o nascimento), que pode levar a malformações como anencefalia.",
+                    "Migração Neuronal (12 a 20 semanas), que pode resultar em esquizencefalia ou heterotopias.",
+                    "Organização (20 semanas pré-natal até anos pós-natal), que envolve a elaboração de sinapses e ramificações dendríticas.",
+                    "Proliferação Neuronal (12 a 16 semanas), que, se alterada, pode causar microcefalia."
+                ],
+                correctAnswer: 2,
+                justifications: [
+                    "**Incorreta.** A neurulação está associada a defeitos estruturais graves do tubo neural, que são macroscópicos e geralmente incompatíveis com a vida ou causam deficiências neurológicas severas.",
+                    "**Incorreta.** A migração neuronal está ligada a malformações do córtex cerebral, como a polimicrogiria, que podem causar epilepsia e deficiência intelectual, mas não são a principal associação com o autismo.",
+                    "**Correta.** A tabela do resumo associa explicitamente o Autismo e o Retardo Mental à fase de Organização. Esta fase é responsável pela 'fiação fina' do cérebro (sinapses, dendritos), e falhas nesse processo complexo são a base neurobiológica mais aceita para os transtornos do neurodesenvolvimento.",
+                    "**Incorreta.** Falhas na proliferação neuronal afetam o número de células cerebrais, resultando em alterações de volume, como a microcefalia, que é uma condição diferente do autismo."
+                ]
+            },
+            // TEMA 3: IMUNIZAÇÃO
+            {
+                topic: "Calendário Vacinal e Imunização",
+                question: "Os pais de um lactente de 2 meses procuram uma UBS para iniciar o calendário vacinal, mas também consultaram um pediatra na rede privada que ofereceu a vacina Hexavalente. Eles estão confusos sobre as diferenças. Qual orientação o médico da UBS deve fornecer, baseando-se nas informações do resumo?",
+                options: [
+                    "A vacina da rede privada é superior porque tem menos reações e mais componentes, portanto, a vacina do SUS (Pentavalente) não é recomendada.",
+                    "A vacina do SUS (Pentavalente) protege contra difteria, tétano, coqueluche, Haemophilus influenzae tipo b e hepatite B. A vacina da rede privada (Hexavalente) inclui todos esses componentes mais a proteção contra a poliomielite, resultando em uma injeção a menos.",
+                    "Ambas as vacinas são idênticas em composição, mas a vacina do SUS é do tipo celular, causando mais febre, enquanto a da rede privada é acelular.",
+                    "A vacina Pentavalente do SUS é administrada aos 2, 4 e 6 meses, enquanto a Hexavalente da rede privada é administrada em dose única aos 2 meses."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** Esta orientação é inadequada e antiética. A vacina do SUS é altamente eficaz e segura, sendo a base da saúde pública no Brasil. O papel do médico é informar as diferenças, e não desqualificar o programa nacional.",
+                    "**Correta.** Esta é a informação precisa e objetiva. A Pentavalente do SUS cobre 5 doenças, e a Hexavalente da rede privada cobre as mesmas 5 mais a Poliomielite (VIP), o que na prática significa que a criança toma a vacina VIP separadamente no SUS, mas não na rede privada, resultando em 'uma picada a menos'.",
+                    "**Incorreta.** As vacinas não são idênticas em composição de antígenos (a Hexa tem o componente da Pólio). A afirmação sobre celular (SUS) vs. acelular (privada) para o componente pertussis (coqueluche) está correta e explica a diferença de reatogenicidade, mas a premissa inicial está errada.",
+                    "**Incorreta.** O esquema posológico da Hexavalente também é de 3 doses (geralmente aos 2, 4 e 6 meses), assim como a Pentavalente. Não é uma dose única."
+                ]
+            },
+            {
+                topic: "Calendário Vacinal e Imunização",
+                question: "Uma criança de 12 meses, com histórico de imunodeficiência congênita grave (SCID), é levada para atualização do calendário vacinal. Quais das seguintes vacinas, comumente administradas nesta idade, são formalmente contraindicadas para esta criança?",
+                options: [
+                    "Pneumocócica 10-valente e Meningocócica C, por serem vacinas inativadas e poderem sobrecarregar o sistema imune.",
+                    "Tríplice Viral (SCR) e Febre Amarela, por serem vacinas de vírus vivos atenuados.",
+                    "Hepatite A e DTP (reforço), pois contêm adjuvantes que podem causar reações graves em imunossuprimidos.",
+                    "Influenza e VIP (Poliomielite inativada), pois, embora inativadas, representam um risco para esta condição específica."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** Vacinas inativadas são seguras e recomendadas para imunossuprimidos, embora a resposta imunológica possa ser menor. A ideia de 'sobrecarregar' o sistema imune é um mito.",
+                    "**Correta.** O resumo é claro ao afirmar que vacinas de vírus vivos atenuados são contraindicadas em imunossuprimidos. A SCR e a Febre Amarela são exemplos clássicos. A administração poderia causar uma doença grave pelo próprio vírus vacinal.",
+                    "**Incorreta.** Vacinas inativadas como Hepatite A e DTP são seguras para imunossuprimidos. Os adjuvantes são seguros e essenciais para a resposta imune a vacinas inativadas.",
+                    "**Incorreta.** Ambas são vacinas inativadas e são recomendadas para pacientes com imunodeficiência, que são um grupo de risco para complicações dessas doenças."
+                ]
+            },
+            {
+                topic: "Calendário Vacinal e Imunização",
+                question: "Um adolescente de 13 anos nunca recebeu a vacina contra o HPV. O SUS oferece a vacina quadrivalente, enquanto a rede privada oferece a nonavalente. Além da diferença no número de sorotipos cobertos, qual é o principal argumento de saúde coletiva, fundamentado nos objetivos do PNI, para recomendar fortemente a vacinação, mesmo que seja a oferecida gratuitamente pelo SUS?",
+                options: [
+                    "O foco do PNI é a proteção individual, garantindo que o adolescente não desenvolva a doença no futuro, sendo a cobertura ampliada da rede privada sempre preferível.",
+                    "A vacinação pelo PNI visa o benefício coletivo, priorizando doenças prevalentes com ampla cobertura para alcançar a imunidade de grupo e, eventualmente, a erradicação, sendo uma estratégia de saúde pública altamente eficaz.",
+                    "A vacina do SUS é recomendada apenas por ser gratuita, mas sua eficácia é comprovadamente inferior à da rede privada para todos os sorotipos.",
+                    "O PNI e a SBIm possuem calendários idênticos, e a escolha entre eles é baseada apenas na preferência do paciente por menos injeções."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** O foco principal do PNI é a saúde coletiva, não apenas a proteção individual. Embora a proteção individual seja um resultado, a estratégia visa o controle da doença na população.",
+                    "**Correta.** Esta alternativa descreve perfeitamente a filosofia do PNI: usar a vacinação como uma ferramenta de saúde pública para atingir alta cobertura, gerar imunidade de grupo, reduzir a circulação do vírus na comunidade e prevenir doenças em larga escala, focando nas doenças mais prevalentes.",
+                    "**Incorreta.** A eficácia da vacina do SUS (quadrivalente) contra os sorotipos que ela cobre é altíssima e não é inferior. A diferença está na amplitude da cobertura (4 vs. 9 sorotipos), não na eficácia para os sorotipos comuns.",
+                    "**Incorreta.** Os calendários não são idênticos; a SBIm geralmente oferece vacinas com cobertura mais ampla (ex: Meningo B, ACWY desde cedo), refletindo um foco mais individualizado."
+                ]
+            },
+            {
+                topic: "Calendário Vacinal e Imunização",
+                question: "No caso clínico de João, 2 anos, com suspeita de coqueluche e esquema vacinal incompleto, a abordagem médica envolve o tratamento da criança e a orientação familiar. Qual das ações abaixo reflete a melhor prática na comunicação com a mãe, que relatou medo de efeitos adversos baseada em 'fake news'?",
+                options: [
+                    "Informar à mãe que a não vacinação é considerada negligência e que o caso será reportado ao Conselho Tutelar para garantir a adesão futura.",
+                    "Acolher as preocupações da mãe sem julgamento, explicar de forma clara a relação entre a falta do reforço da DTP e a doença atual, e ressaltar que os riscos da coqueluche (pneumonia, convulsões) são muito superiores aos raríssimos eventos adversos graves das vacinas.",
+                    "Entregar um folheto sobre a importância das vacinas e agendar a atualização do cartão vacinal, sem discutir diretamente as 'fake news' para não gerar conflito.",
+                    "Focar exclusivamente no tratamento clínico de João com antibioticoterapia e oxigenoterapia, deixando a questão da vacinação para ser resolvida posteriormente na UBS, após a alta hospitalar."
+                ],
+                correctAnswer: 1,
+                justifications: [
+                    "**Incorreta.** Uma abordagem punitiva e ameaçadora quebra a relação médico-paciente, gera desconfiança e raramente resulta em adesão consciente. A notificação ao Conselho Tutelar é um último recurso, não a abordagem inicial.",
+                    "**Correta.** Esta é a abordagem recomendada pela comunicação em saúde. Parte do acolhimento (escuta empática), passa pela educação (informação clara e objetiva) e reforça a tomada de decisão compartilhada, comparando os riscos reais da doença com os benefícios da vacina.",
+                    "**Incorreta.** Uma abordagem passiva, que evita o diálogo sobre as dúvidas da mãe, é ineficaz. A hesitação vacinal precisa ser abordada diretamente para que a desinformação seja combatida com evidências científicas.",
+                    "**Incorreta.** A oportunidade de aprendizado ('teachable moment') é agora. Conectar a doença atual da criança com a falta da vacina é uma estratégia poderosa para a conscientização e prevenção futura. Adiar a conversa diminui seu impacto."
+                ]
+            },
+            {
+                topic: "Calendário Vacinal e Imunização",
+                question: "Um posto de saúde precisa administrar a vacina Tríplice Viral (SCR) e a vacina contra a Febre Amarela para uma criança que está com o calendário atrasado. Qual é a orientação correta sobre a coadministração dessas vacinas?",
+                options: [
+                    "Ambas podem ser administradas no mesmo dia, em locais diferentes, pois não há interação conhecida entre elas.",
+                    "Deve-se administrar a vacina SCR e agendar a Febre Amarela para a semana seguinte, com um intervalo mínimo de 7 dias.",
+                    "Por serem ambas vacinas de vírus vivos atenuados, devem ser administradas no mesmo dia ou com um intervalo mínimo de 30 dias entre elas.",
+                    "A coadministração é proibida; a criança deve receber uma, e a outra só pode ser aplicada após 6 meses."
+                ],
+                correctAnswer: 2,
+                justifications: [
+                    "**Incorreta.** Embora possam ser dadas no mesmo dia, a afirmação de que não há interação é imprecisa. Se não forem dadas no mesmo dia, a resposta imune pode ser afetada se o intervalo for inadequado.",
+                    "**Incorreta.** Um intervalo de 7 dias é insuficiente e pode levar a uma interferência na resposta imune, principalmente da segunda vacina administrada.",
+                    "**Correta.** Esta é a regra de ouro para vacinas de vírus vivos atenuados. A administração simultânea (no mesmo dia) é segura e eficaz. Se não forem administradas no mesmo dia, o sistema imune precisa de um tempo para responder à primeira vacina antes de receber a segunda, sendo o intervalo mínimo recomendado de 30 dias.",
+                    "**Incorreta.** A coadministração não é proibida, e o intervalo de 6 meses é desnecessariamente longo, deixando a criança desprotegida por mais tempo."
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const resetButton = document.getElementById('reset-btn');
+        let currentTopic = "";
+
+        function buildQuiz() {
+            quizContainer.innerHTML = '';
+            currentTopic = "";
+            quizData.forEach((item, index) => {
+                if (item.topic !== currentTopic) {
+                    currentTopic = item.topic;
+                    const topicHeader = document.createElement('h2');
+                    topicHeader.className = 'text-2xl font-bold text-blue-600 border-b-2 border-blue-200 pb-2 mb-6';
+                    topicHeader.textContent = currentTopic;
+                    quizContainer.appendChild(topicHeader);
+                }
+
+                const questionElement = document.createElement('div');
+                questionElement.className = 'bg-white p-6 rounded-xl shadow-lg border border-gray-200';
+                questionElement.innerHTML = `
+                    <p class="text-lg font-semibold mb-5"><strong>Questão ${index + 1}:</strong> ${item.question}</p>
+                    <div class="options-container space-y-3" data-question-index="${index}">
+                        ${item.options.map((option, optionIndex) => `
+                            <button class="option-btn w-full text-left p-4 border-2 border-gray-300 rounded-lg hover:bg-blue-50 hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <span class="font-bold mr-2">${String.fromCharCode(65 + optionIndex)}.</span> ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="justification mt-4 bg-gray-100 rounded-lg border border-gray-200">
+                        ${item.justifications.map((justification, justIndex) => `
+                            <div class="p-4 ${justIndex !== 0 ? 'border-t border-gray-200' : ''}">
+                                <p><span class="font-bold text-gray-700">${String.fromCharCode(65 + justIndex)}:</span> ${justification}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                quizContainer.appendChild(questionElement);
+            });
+
+            addEventListeners();
+        }
+
+        function addEventListeners() {
+            const optionContainers = document.querySelectorAll('.options-container');
+            optionContainers.forEach(container => {
+                container.addEventListener('click', (e) => {
+                    const button = e.target.closest('.option-btn');
+                    if (!button || container.dataset.answered === 'true') return;
+
+                    container.dataset.answered = 'true';
+                    const questionIndex = parseInt(container.dataset.questionIndex);
+                    const questionData = quizData[questionIndex];
+                    const selectedOptionIndex = Array.from(container.children).indexOf(button);
+                    
+                    const justificationDiv = container.nextElementSibling;
+                    justificationDiv.classList.add('show');
+
+                    Array.from(container.children).forEach((btn, index) => {
+                        if (index === questionData.correctAnswer) {
+                            btn.classList.add('correct');
+                        } else if (index === selectedOptionIndex) {
+                            btn.classList.add('incorrect');
+                        }
+                        btn.disabled = true;
+                    });
+                });
+            });
+        }
+        
+        resetButton.addEventListener('click', buildQuiz);
+
+        // Initial build
+        buildQuiz();
+    </script>
+</body>
+</html>
